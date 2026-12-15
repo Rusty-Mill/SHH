@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 license = "MIT OR Apache-2.0"
 description = "A modern SSH: post-quantum hybrid KEX, Ed25519 only, AEAD only"
-rust-version = "1.85"
+rust-version = "1.88"
 # Bins are declared explicitly below; disable auto-discovery so helper source
 # files under src/bin/ (e.g. shh_agent_impl.rs) are not treated as targets.
 autobins = false
@@ -38,10 +38,10 @@ ctr = "0.10"
 base64 = "0.22"
 clap = { version = "4", features = ["derive"] }
 
-rusty_wire = { path = "../rusty_wire" }
-rusty_ansder = { path = "../rusty_ansder" }
-rusty_tokio = { path = "../rusty_tokio" }
-rusty_std = { path = "../rusty_std" }
+rusty_wire = { git = "https://github.com/Rusty-Mill/rusty_mill", rev = "3e7ebcbc4dbcde9382d745f93d8c1e70ad37a5c2" }
+rusty_ansder = { git = "https://github.com/Rusty-Mill/rusty_mill", rev = "3e7ebcbc4dbcde9382d745f93d8c1e70ad37a5c2" }
+rusty_tokio = { git = "https://github.com/Rusty-Mill/rusty_mill", rev = "3e7ebcbc4dbcde9382d745f93d8c1e70ad37a5c2" }
+rusty_std = { git = "https://github.com/Rusty-Mill/rusty_mill", rev = "3e7ebcbc4dbcde9382d745f93d8c1e70ad37a5c2" }
 
 # pty / terminal / process control (server + unix client bits)
 [target.'cfg(unix)'.dependencies]
