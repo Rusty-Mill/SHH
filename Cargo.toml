@@ -38,10 +38,10 @@ ctr = "0.10"
 base64 = "0.22"
 clap = { version = "4", features = ["derive"] }
 
-rusty_wire = { git = "https://github.com/Rusty-Mill/rusty_mill", rev = "3e7ebcbc4dbcde9382d745f93d8c1e70ad37a5c2" }
-rusty_ansder = { git = "https://github.com/Rusty-Mill/rusty_mill", rev = "3e7ebcbc4dbcde9382d745f93d8c1e70ad37a5c2" }
-rusty_tokio = { git = "https://github.com/Rusty-Mill/rusty_mill", rev = "3e7ebcbc4dbcde9382d745f93d8c1e70ad37a5c2" }
-rusty_std = { git = "https://github.com/Rusty-Mill/rusty_mill", rev = "3e7ebcbc4dbcde9382d745f93d8c1e70ad37a5c2" }
+rusty_wire = { git = "https://github.com/Rusty-Mill/rusty_mill", rev = "e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da" }
+rusty_ansder = { git = "https://github.com/Rusty-Mill/rusty_mill", rev = "e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da" }
+rusty_tokio = { git = "https://github.com/Rusty-Mill/rusty_mill", rev = "e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da" }
+rusty_std = { git = "https://github.com/Rusty-Mill/rusty_mill", rev = "e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da" }
 
 # pty / terminal / process control (server + unix client bits)
 [target.'cfg(unix)'.dependencies]
