@@ -45,7 +45,7 @@ fn build_inner(key: &PrivateKey, comment: &str, block: usize) -> Zeroizing<Vec<u
     inner.utf8(comment);
     let mut inner = Zeroizing::new(inner.into_bytes());
     let mut padbyte = 1u8;
-    while inner.len() % block != 0 {
+    while !inner.len().is_multiple_of(block) {
         inner.push(padbyte);
         padbyte = padbyte.wrapping_add(1);
     }
@@ -159,7 +159,7 @@ fn build_sk_inner(
     inner.utf8(comment);
     let mut inner = Zeroizing::new(inner.into_bytes());
     let mut padbyte = 1u8;
-    while inner.len() % block != 0 {
+    while !inner.len().is_multiple_of(block) {
         inner.push(padbyte);
         padbyte = padbyte.wrapping_add(1);
     }
