@@ -536,9 +536,16 @@ pub async fn bind(path: &std::path::Path) -> Result<tokio::net::UnixListener> {
     }
     // Force a restrictive umask around bind so the socket is never briefly
     // world/group accessible before the explicit chmod.
-    let prev_umask = unsafe { libc::umask(0o177) };
-    let bound = tokio::net::UnixListener::bind(path);
-    unsafe { libc::umask(prev_umask) };
+    // umask is process-wide: serialize the window so concurrent binds cannot
+    // save each other's restrictive value as the "previous" one and leave it set.
+    let bound = {
+        static UMASK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+        let _guard = UMASK.lock().unwrap_or_else(|e| e.into_inner());
+        let prev_umask = unsafe { libc::umask(0o177) };
+        let bound = tokio::net::UnixListener::bind(path);
+        unsafe { libc::umask(prev_umask) };
+        bound
+    };
     let listener = bound?;
     std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o600))?;
     Ok(listener)

@@ -258,8 +258,8 @@ impl PacketCipher for ChaChaPolyCipher {
             let rest = &ct[12..];
             let aligned = rest.len() / 16 * 16;
             let (full, tail) = rest.split_at(aligned);
-            for chunk in full.chunks_exact(16) {
-                let block: &Block = chunk.try_into().expect("chunks_exact(16) yields 16 bytes");
+            for chunk in full.as_chunks::<16>().0 {
+                let block: &Block = chunk.into();
                 mac.update(std::slice::from_ref(block));
             }
             mac.compute_unpadded(tail)
@@ -437,8 +437,8 @@ mod tests {
                 let rest = &ct[12..];
                 let aligned = rest.len() / 16 * 16;
                 let (full, tail) = rest.split_at(aligned);
-                for chunk in full.chunks_exact(16) {
-                    let block: &Block = chunk.try_into().expect("chunks_exact(16) yields 16 bytes");
+                for chunk in full.as_chunks::<16>().0 {
+                    let block: &Block = chunk.into();
                     mac.update(std::slice::from_ref(block));
                 }
                 mac.compute_unpadded(tail)
