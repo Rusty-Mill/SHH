@@ -86,9 +86,11 @@ impl AsyncPty {
         {
             return Err(io::Error::last_os_error());
         }
-        Ok(AsyncPty {
-            inner: AsyncFd::new(File::from(fd))?,
-        })
+        // Newer tokio deprecates `AsyncFd::new` for `AsyncFd::register`; the
+        // locked tokio predates it, and the unlocked fuzz build already has it.
+        #[allow(deprecated)]
+        let inner = AsyncFd::new(File::from(fd))?;
+        Ok(AsyncPty { inner })
     }
 }
 

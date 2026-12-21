@@ -849,10 +849,20 @@ dependencies = [
 
 [[package]]
 name = "platform"
-version = "0.9.0"
-source = "git+https://github.com/baileyrd/rustils?rev=dbf57020b7020965557c9c3d058ad3e9ca875235#dbf57020b7020965557c9c3d058ad3e9ca875235"
+version = "0.30.0"
+source = "git+https://github.com/Rusty-Mill/rusty_mill?rev=e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da#e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da"
 dependencies = [
- "thiserror 1.0.69",
+ "thiserror 2.0.19",
+]
+
+[[package]]
+name = "platform-bsd"
+version = "0.30.0"
+source = "git+https://github.com/Rusty-Mill/rusty_mill?rev=e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da#e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da"
+dependencies = [
+ "libc",
+ "platform 0.30.0",
+ "rusty_base64",
 ]
 
 [[package]]
@@ -866,20 +876,23 @@ dependencies = [
 
 [[package]]
 name = "platform-linux"
-version = "0.9.0"
-source = "git+https://github.com/baileyrd/rustils?rev=dbf57020b7020965557c9c3d058ad3e9ca875235#dbf57020b7020965557c9c3d058ad3e9ca875235"
+version = "0.30.0"
+source = "git+https://github.com/Rusty-Mill/rusty_mill?rev=e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da#e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da"
 dependencies = [
  "libc",
- "platform 0.9.0",
+ "platform 0.30.0",
+ "rusty_base64",
+ "rusty_hex",
 ]
 
 [[package]]
-name = "platform-macos"
-version = "0.9.0"
-source = "git+https://github.com/baileyrd/rustils?rev=dbf57020b7020965557c9c3d058ad3e9ca875235#dbf57020b7020965557c9c3d058ad3e9ca875235"
+name = "platform-windows"
+version = "0.30.0"
+source = "git+https://github.com/Rusty-Mill/rusty_mill?rev=e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da#e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da"
 dependencies = [
- "libc",
- "platform 0.9.0",
+ "platform 0.30.0",
+ "winargv",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -1050,36 +1063,30 @@ checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 [[package]]
 name = "rusty_ansder"
 version = "0.1.0"
+source = "git+https://github.com/Rusty-Mill/rusty_mill?rev=e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da#e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da"
 dependencies = [
- "rusty_json",
- "rusty_regx",
- "rusty_simd",
- "rusty_std",
  "rusty_wire",
 ]
 
 [[package]]
-name = "rusty_json"
+name = "rusty_base64"
 version = "0.1.0"
-dependencies = [
- "serde",
-]
+source = "git+https://github.com/Rusty-Mill/rusty_mill?rev=e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da#e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da"
+
+[[package]]
+name = "rusty_hex"
+version = "0.1.0"
+source = "git+https://github.com/Rusty-Mill/rusty_mill?rev=e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da#e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da"
 
 [[package]]
 name = "rusty_libc"
 version = "0.0.1"
-
-[[package]]
-name = "rusty_regx"
-version = "0.5.0"
-
-[[package]]
-name = "rusty_simd"
-version = "0.1.0"
+source = "git+https://github.com/Rusty-Mill/rusty_mill?rev=e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da#e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da"
 
 [[package]]
 name = "rusty_std"
 version = "0.1.0"
+source = "git+https://github.com/Rusty-Mill/rusty_mill?rev=e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da#e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da"
 dependencies = [
  "rusty_libc",
  "rusty_win32",
@@ -1087,15 +1094,15 @@ dependencies = [
 
 [[package]]
 name = "rusty_tokio"
-version = "0.1.0"
+version = "0.2.1"
+source = "git+https://github.com/Rusty-Mill/rusty_mill?rev=e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da#e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da"
 dependencies = [
- "bytes",
  "crossbeam-deque",
  "libc",
- "platform 0.9.0",
- "platform-linux 0.9.0",
- "platform-macos",
- "rusty_std",
+ "platform 0.30.0",
+ "platform-bsd",
+ "platform-linux 0.30.0",
+ "platform-windows",
  "rusty_tokio-macros",
  "windows-sys 0.59.0",
 ]
@@ -1103,6 +1110,7 @@ dependencies = [
 [[package]]
 name = "rusty_tokio-macros"
 version = "0.1.0"
+source = "git+https://github.com/Rusty-Mill/rusty_mill?rev=e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da#e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1112,10 +1120,12 @@ dependencies = [
 [[package]]
 name = "rusty_win32"
 version = "0.1.0"
+source = "git+https://github.com/Rusty-Mill/rusty_mill?rev=e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da#e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da"
 
 [[package]]
 name = "rusty_wire"
 version = "0.1.0"
+source = "git+https://github.com/Rusty-Mill/rusty_mill?rev=e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da#e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da"
 
 [[package]]
 name = "same-file"
@@ -1629,6 +1639,14 @@ name = "winapi-x86_64-pc-windows-gnu"
 version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f"
+
+[[package]]
+name = "winargv"
+version = "0.1.0"
+source = "git+https://github.com/Rusty-Mill/rusty_mill?rev=e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da#e6bf7786b7e7d2e422c57ff44a69b8cc1b4057da"
+dependencies = [
+ "platform 0.30.0",
+]
 
 [[package]]
 name = "windows-link"
