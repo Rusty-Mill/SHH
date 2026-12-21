@@ -10,6 +10,11 @@ use std::sync::Arc;
 use shh::agent::{server, Client};
 use shh::crypto::ed25519::PrivateKey;
 
+/// `server::bind` narrows the process-wide umask while it binds, so a test
+/// creating its tempdir at that moment would get an untraversable directory.
+/// Hold this for the whole test to keep the two from overlapping.
+static SERIAL: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
 fn serve(listener: tokio::net::UnixListener, keyring: Arc<server::Keyring>) {
     tokio::spawn(async move {
         loop {
@@ -26,6 +31,7 @@ fn serve(listener: tokio::net::UnixListener, keyring: Arc<server::Keyring>) {
 
 #[tokio::test]
 async fn socket_roundtrip_with_permissions() {
+    let _serial = SERIAL.lock().await;
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("agent.sock");
     let listener = server::bind(&path).await.unwrap();
@@ -49,6 +55,7 @@ async fn socket_roundtrip_with_permissions() {
 
 #[tokio::test]
 async fn bind_replaces_stale_but_respects_live() {
+    let _serial = SERIAL.lock().await;
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("agent.sock");
 

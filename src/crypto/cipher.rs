@@ -95,7 +95,7 @@ pub trait PacketCipher: Send {
 /// Sanity-check a length field and its alignment before allocating.
 fn check_length(len: usize, align: usize) -> Result<usize> {
     // padlen byte + minimum padding, and room for at least an empty payload
-    if !(1 + MIN_PAD..=MAX_PACKET).contains(&len) || len % align != 0 {
+    if !(1 + MIN_PAD..=MAX_PACKET).contains(&len) || !len.is_multiple_of(align) {
         return Err(Error::proto(format!("bad packet length {len}")));
     }
     Ok(len)
@@ -149,7 +149,7 @@ impl PacketCipher for PlainCipher {
         let len = u32::from_be_bytes(first4) as usize;
         // for the plain cipher the 4-byte length field itself counts
         // toward the 8-byte alignment
-        if !(1 + MIN_PAD..=MAX_PACKET).contains(&len) || (len + 4) % 8 != 0 {
+        if !(1 + MIN_PAD..=MAX_PACKET).contains(&len) || !(len + 4).is_multiple_of(8) {
             return Err(Error::proto(format!("bad packet length {len}")));
         }
         Ok(len)
@@ -258,8 +258,8 @@ impl PacketCipher for ChaChaPolyCipher {
             let rest = &ct[12..];
             let aligned = rest.len() / 16 * 16;
             let (full, tail) = rest.split_at(aligned);
-            for chunk in full.chunks_exact(16) {
-                let block: &Block = chunk.try_into().expect("chunks_exact(16) yields 16 bytes");
+            for chunk in full.as_chunks::<16>().0 {
+                let block: &Block = chunk.into();
                 mac.update(std::slice::from_ref(block));
             }
             mac.compute_unpadded(tail)
@@ -437,8 +437,8 @@ mod tests {
                 let rest = &ct[12..];
                 let aligned = rest.len() / 16 * 16;
                 let (full, tail) = rest.split_at(aligned);
-                for chunk in full.chunks_exact(16) {
-                    let block: &Block = chunk.try_into().expect("chunks_exact(16) yields 16 bytes");
+                for chunk in full.as_chunks::<16>().0 {
+                    let block: &Block = chunk.into();
                     mac.update(std::slice::from_ref(block));
                 }
                 mac.compute_unpadded(tail)
