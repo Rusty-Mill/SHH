@@ -2,7 +2,7 @@
 name = "shh-gui"
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.88"
+rust-version = "1.89"
 description = "Desktop UI for SHH: a Termius-style host manager and terminal"
 license = "MIT OR Apache-2.0"
 
