@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 license = "MIT OR Apache-2.0"
 description = "A modern SSH: post-quantum hybrid KEX, Ed25519 only, AEAD only"
-rust-version = "1.88"
+rust-version = "1.89"
 # Bins are declared explicitly below; disable auto-discovery so helper source
 # files under src/bin/ (e.g. shh_agent_impl.rs) are not treated as targets.
 autobins = false
